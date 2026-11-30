@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather HUB I create a new branch for this commit and start never rolls.</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+
+    <div class="top">
+      <div class="logo">
+        <svg class="logo-img" viewBox="0 0 64 64" width="40" height="40" aria-hidden="true">
+          <circle cx="38" cy="24" r="10" fill="#fbbf24"/>
+          <path d="M18 48a9 9 0 0 1 1.5-17.9A12 12 0 0 1 42 33h1a7.5 7.5 0 0 1 0 15z" fill="#38bdf8"/>
+        </svg>
+        <h1>Weather HUB</h1>
+      </div>
+
+      <div class="search-box">
+        <input type="text" id="cityInput" placeholder="Введите город...">
+        <button id="searchBtn">Найти</button>
+      </div>
+
+      <div class="buttons">
+        <button id="geoBtn">Моё место</button>
+        <button id="unitBtn">°C</button>
+      </div>
+    </div>
+
+    <p id="message" class="message"></p>
+
+    <div id="weather" class="hidden">
+
+      <div class="card main-card">
+        <div>
+          <h2 id="cityName"></h2>
+          <p id="dateText" class="gray"></p>
+          <div class="temp-line">
+            <span id="mainIcon" class="main-icon"></span>
+            <span id="mainTemp" class="main-temp"></span>
+          </div>
+          <p id="description"></p>
+        </div>
+
+        <div class="info">
+          <div class="info-item">
+            <span class="gray">Ощущается</span>
+            <b id="feels"></b>
+          </div>
+          <div class="info-item">
+            <span class="gray">Влажность</span>
+            <b id="humidity"></b>
+          </div>
+          <div class="info-item">
+            <span class="gray">Ветер</span>
+            <b id="wind"></b>
+          </div>
+          <div class="info-item">
+            <span class="gray">Давление</span>
+            <b id="pressure"></b>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Почасовой прогноз</h3>
+        <div id="hourly" class="hourly"></div>
+      </div>
+
+      <div class="card">
+        <h3>Прогноз на 7 дней</h3>
+        <div id="daily"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
