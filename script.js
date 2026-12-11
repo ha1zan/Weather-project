@@ -1,8 +1,6 @@
 const $ = id => document.getElementById(id);
 const GEO = "https://geocoding-api.open-meteo.com/v1/search";
 const API = "https://api.open-meteo.com/v1/forecast";
-
-// код погоды -> [описание, иконка]
 const W = {
   0: ["Ясно", "☀️"], 1: ["Малооблачно", "🌤️"], 2: ["Облачно с прояснениями", "⛅"], 3: ["Пасмурно", "☁️"],
   45: ["Туман", "🌫️"], 48: ["Туман", "🌫️"], 51: ["Морось", "🌦️"], 53: ["Морось", "🌦️"], 55: ["Сильная морось", "🌧️"],
@@ -72,8 +70,6 @@ function setCity(name, country, lat, lon) {
   localStorage.city = JSON.stringify(city);
   loadWeather();
 }
-
-// один запрос к геокодеру на нужном языке
 async function findCity(name, lang) {
   const d = await getJSON(`${GEO}?name=${encodeURIComponent(name)}&count=10&language=${lang}&format=json`);
   return d.results || [];
@@ -83,8 +79,6 @@ async function search() {
   const input = $("cityInput").value.trim();
   if (!input) return msg("Введите название города", true);
   msg("Ищем город...");
-
-  // "Москва, Россия" -> ищем "Москва", а "Россия" используем как подсказку
   const [name, ...rest] = input.split(",").map(s => s.trim());
   const hint = rest.join(" ").toLowerCase();
 
